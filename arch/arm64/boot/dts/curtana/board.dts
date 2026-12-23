@@ -1,0 +1,63 @@
+/dts-v1/;
+
+// Xiaomi Redmi Note 9S. Started by tools/boards.py new from miatoll.dts.
+// Every value here is to be checked against the device before it is relied on (Documentation/porting.md).
+/ {
+	name = "curtana";                       // what the loader puts in /chosen/darwin-board
+	description = "Xiaomi Redmi Note 9S";
+	soc = "sm7125";
+
+	// Milestone 2: the firmware framebuffer and the loader banner need no phone driver.
+	// Features are listed one at a time after they have been seen working on the phone.
+	features = <>;
+
+	// The Huaxing panel: qcom,mdss_dsi_ft8756_huaxing_video, 1080x2400 video mode.
+	// Software dimming until the PM6150L WLED driver is ported.
+	backlight {
+		type = "soft";
+	};
+
+	// The keys on the PMICs, for the feature "buttons-pmic": SPMI slave << 8 | the high byte of the
+	// peripheral's registers.
+	buttons {
+		pon = <0x408>;
+		pon-name = "the PM6150L's power-on block";
+		volume-up = <0x4c1>;
+		volume-up-name = "GPIO2 of the PM6150L";
+	};
+
+	// The PMIC's real-time clock, read once at boot (rtc=0 leaves it alone): SPMI slave << 8 | the high byte
+	// of its RTC_RW block's registers.
+	rtc {
+		peripheral = <0x060>;
+		name = "the PM6150's RTC";
+	};
+
+	// The loader recognises the phone by Mu-Silicium's GOP framebuffer base.
+	loader {
+		fb-base = <0x9C000000>;
+		log-other-cpu;
+	};
+
+	// Mu-Silicium 3.6 miatollPkg, model 0 (Redmi Note 9S / curtana).
+	uefi {
+		fd-base = <0x9FD00000>;
+		fd-size = <0x200000>;
+		header-version = <1>;
+	};
+
+	boot {
+		fastboot-product = "curtana";
+		cpus = <8>;
+		bootargs = "cpus=8";
+	};
+
+	// The audio DSP, for the feature "adsp": its reserved memory is from the tree; the directory with
+	// this phone's adsp.mdt and its parts is yours to name (arch/arm64/boot/dts/_template/board.dts).
+	// adsp {
+		// firmware = "fw-audio-curtana";
+		// memory = <0x91100000>;
+		// memory-size = <0x02800000>;
+	// };
+
+};

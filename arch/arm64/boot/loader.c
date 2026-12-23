@@ -98,6 +98,7 @@ efi_main(efi_handle image, efi_system_table *st)
 		print("display %d x %d at %x\n", (uint64_t)SCREEN.width, (uint64_t)SCREEN.height, SCREEN.base);
 	}
 	print("platform %s\n", PLAT->name);
+	print("HakiOS board: %s\n", PLAT->name);
 
 	install_exception_hook();
 	wdt_arm();
